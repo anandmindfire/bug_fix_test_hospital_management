@@ -148,7 +148,7 @@ If time permits, candidates may implement:
 ```
 /project-root
 │
-├── hospital.html
+├── index.html
 └── README.md
 ```
 
