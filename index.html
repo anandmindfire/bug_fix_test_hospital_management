@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hospital Management System</title>
+  <style>
+    body { font-family: Arial; background: #f4f4f4; padding: 20px; }
+    .container { background: white; padding: 20px; max-width: 1200px; margin: auto; }
+    input, select { margin: 5px; padding: 6px; }
+    button { padding: 6px 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+
+<h1>Hospital Management System</h1>
+
+<div class="container">
+  <input id="pname" placeholder="Patient Name">
+  <input id="age" type="number" placeholder="Age">
+  <input id="pid" placeholder="Patient ID">
+  <input id="doctor" placeholder="Doctor Name">
+
+  <select id="department">
+    <option value="">Department</option>
+    <option value="Cardiology">Cardiology</option>
+    <option value="Neurology">Neurology</option>
+    <option value="Orthopedics">Orthopedics</option>
+    <option value="General">General</option>
+  </select>
+
+  <input id="admit" type="date">
+  <input id="discharge" type="date">
+  <input id="room" placeholder="Room No">
+  <input id="bill" type="number" placeholder="Daily Charge">
+
+  <button onclick="addPatient()">Add Patient</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>ID</th>
+        <th>Age</th>
+        <th>Doctor</th>
+        <th>Department</th>
+        <th>Admit</th>
+        <th>Discharge</th>
+        <th>Days</th>
+        <th>Bill</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="stats">
+    <p>Total Patients: <span id="total">0</span></p>
+    <p>Admitted: <span id="admitted">0</span></p>
+    <p>Discharged: <span id="discharged">0</span></p>
+    <p>Total Revenue: ₹<span id="revenue">0</span></p>
+    <p>Average Stay: <span id="avgStay">0</span> days</p>
+  </div>
+</div>
+
+<script>
+  let patients = [];
+
+  function addPatient() {
+    const pname = document.getElementById("pname").value;
+    const age = document.getElementById("age").value;
+    const pid = document.getElementById("pid").value;
+    const doctor = document.getElementById("doctor").value;
+    const department = document.getElementById("department").value;
+    const admit = document.getElementById("admit").value;
+    const discharge = document.getElementById("discharge").value;
+    const room = document.getElementById("room").value;
+    const bill = document.getElementById("bill").value;
+
+
+    const days = calculateDays(admit, discharge);
+    const totalBill = days * bill;
+
+    const patient = {
+      pname, age, pid, doctor, department, admit, discharge, room,
+      days, bill: totalBill, status: "Admitted"
+    };
+
+    patients.push(patient);
+    render();
+    calculateStats();
+  }
+
+  function calculateDays(a, d) {
+    const d1 = new Date(a);
+    const d2 = new Date(d);
+    const diff = d2 - d1;
+    return diff / (1000 * 60 * 60);
+  }
+
+  function render() {
+    const tbody = document.getElementById("tbody");
+    tbody.innerHTML = "";
+
+    for (let i = 0; i <= patients.length; i++) {
+      const p = patients[i];
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${p.pname}</td>
+        <td>${p.pid}</td>
+        <td>${p.age}</td>
+        <td>${p.doctor}</td>
+        <td>${p.department}</td>
+        <td>${p.admit}</td>
+        <td>${p.discharge}</td>
+        <td>${p.days}</td>
+        <td>${p.bill}</td>
+        <td>${p.status}</td>
+        <td>
+          <button>Discharge</button>
+          <button>Delete</button>
+        </td>
+      `;
+
+      tbody.appendChild(tr);
+    }
+  }
+
+  function dischargePatient(i) {
+    
+    render();
+    calculateStats();
+  }
+
+  function remove(i) {
+  
+    render();
+    calculateStats();
+  }
+
+  function calculateStats() {
+    document.getElementById("total").innerText = patients.length;
+
+    let admitted = 0;
+    let discharged = 0;
+    let revenue = 0;
+    let daysSum = 0;
+    const avgStay = daysSum / patients.length;
+
+    document.getElementById("admitted").innerText = admitted;
+    document.getElementById("discharged").innerText = discharged;
+    document.getElementById("revenue").innerText = revenue;
+    document.getElementById("avgStay").innerText = avgStay;
+  }
+</script>
+
+</body>
+</html>
